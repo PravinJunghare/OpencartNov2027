@@ -4,11 +4,12 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import com.qa.opencart.base.BaseTest;
+import com.qa.opencart.pages.AccountsPage;
 
 public class LoginPageTest extends BaseTest {
 
 	@Test(priority = 1)
-	public void loginPageTitleTest() throws InterruptedException {
+	public void loginPageTitleTest() {
 		String actTitle = loginPage.getLoginPageTitle();
 		Assert.assertEquals(actTitle, "Account Login");
 
@@ -28,7 +29,8 @@ public class LoginPageTest extends BaseTest {
 
 	@Test(priority = Short.MAX_VALUE)
 	public void loginTest() throws InterruptedException {
-		String actAccpageTitle = loginPage.doLogin("feb02@gmail.com", "1234");
+		// String actAccpageTitle = loginPage.doLogin("nov11@gmail.com", "1234");
+		AccountsPage actAccpageTitle = loginPage.doLogin(prop.getProperty("username"), prop.getProperty("password"));
 		Assert.assertEquals(actAccpageTitle, "My Account");
 
 	}
